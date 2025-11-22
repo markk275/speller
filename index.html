@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 
+        The <head> section contains metadata about the webpage
+        that isn't displayed on the page itself, but tells the browser
+        how to handle the page.
+    -->
+    <meta charset="UTF-8">
+    <!-- 
+        This tells the browser to use UTF-8 character encoding,
+        which supports all characters and symbols.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        This makes the page responsive - it will look good on
+        phones, tablets, and computers.
+    -->
+    <title>Spelling Practice for Kids</title>
+    <!-- 
+        This is the text that appears in the browser tab.
+    -->
+    
+    <!-- 
+        STYLES (CSS) - This section controls how the page looks:
+        colors, fonts, spacing, layout, etc.
+    -->
+    <style>
+        /* 
+            The * selector applies styles to ALL elements.
+            This resets default browser styles for consistency.
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 
+                box-sizing: border-box means padding and borders
+                are included in the element's total width/height,
+                making sizing more predictable.
+            */
+        }
+
+        /* 
+            Styles for the <body> element - the main container
+            for all visible content on the page.
+        */
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            /* 
+                Font stack: tries Comic Sans first (kid-friendly),
+                falls back to Arial, then any sans-serif font.
+            */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* 
+                Creates a nice purple gradient background.
+                linear-gradient creates a smooth color transition.
+            */
+            min-height: 100vh;
+            /* 
+                min-height: 100vh ensures the body takes up
+                at least the full viewport height (100vh = 100% of viewport height).
+            */
+            display: flex;
+            /* 
+                display: flex enables flexbox layout, which makes
+                it easy to center content vertically and horizontally.
+            */
+            justify-content: center;
+            /* Centers content horizontally */
+            align-items: center;
+            /* Centers content vertically */
+            padding: 20px;
+            /* Adds space around the edges on smaller screens */
+        }
+
+        /* 
+            Styles for the main container that holds all the content.
+        */
+        .container {
+            background: white;
+            /* White background for the content area */
+            border-radius: 20px;
+            /* Rounds the corners */
+            padding: 40px;
+            /* Adds space inside the container */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            /* 
+                Adds a shadow effect to make the container
+                appear to float above the background.
+            */
+            max-width: 600px;
+            /* Limits the width so it doesn't get too wide on large screens */
+            width: 100%;
+            /* Takes up full width up to the max-width */
+        }
+
+        /* 
+            Styles for the main heading (h1).
+        */
+        h1 {
+            color: #667eea;
+            /* Purple color matching the background gradient */
+            text-align: center;
+            /* Centers the text */
+            margin-bottom: 20px;
+            /* Adds space below the heading */
+            font-size: 2.5em;
+            /* Makes the heading large and prominent */
+        }
+
+        /* 
+            Styles for the introduction paragraph.
+        */
+        .intro {
+            color: #555;
+            /* Dark gray color for good readability */
+            text-align: center;
+            /* Centers the text */
+            margin-bottom: 30px;
+            /* Adds space below the paragraph */
+            font-size: 1.1em;
+            /* Slightly larger than normal text */
+            line-height: 1.6;
+            /* 
+                line-height controls spacing between lines.
+                1.6 makes text easier to read.
+            */
+        }
+
+        /* 
+            Styles for the form element.
+        */
+        .spelling-form {
+            display: flex;
+            /* Uses flexbox to arrange form elements */
+            flex-direction: column;
+            /* Stacks elements vertically */
+            gap: 20px;
+            /* Adds space between form elements */
+        }
+
+        /* 
+            Styles for the label that describes the input field.
+        */
+        label {
+            font-size: 1.2em;
+            /* Makes the label text larger */
+            color: #333;
+            /* Dark color for good contrast */
+            font-weight: bold;
+            /* Makes the text bold */
+        }
+
+        /* 
+            Styles for the text input field where users type words.
+        */
+        input[type="text"] {
+            padding: 15px;
+            /* Adds space inside the input field */
+            font-size: 1.2em;
+            /* Makes the text larger and easier to read */
+            border: 3px solid #667eea;
+            /* Adds a purple border */
+            border-radius: 10px;
+            /* Rounds the corners */
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            /* Uses the same font as the rest of the page */
+            transition: border-color 0.3s;
+            /* 
+                Smoothly animates the border color when it changes.
+                This creates a nice visual effect.
+            */
+        }
+
+        /* 
+            Styles for when the input field is focused (clicked on).
+        */
+        input[type="text"]:focus {
+            outline: none;
+            /* Removes the default browser outline */
+            border-color: #764ba2;
+            /* Changes border to darker purple when focused */
+        }
+
+        /* 
+            Styles for the submit button.
+        */
+        button {
+            padding: 15px 30px;
+            /* Adds space inside the button (vertical, horizontal) */
+            font-size: 1.2em;
+            /* Makes the button text larger */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* Purple gradient background matching the page */
+            color: white;
+            /* White text */
+            border: none;
+            /* Removes the default border */
+            border-radius: 10px;
+            /* Rounds the corners */
+            cursor: pointer;
+            /* Changes cursor to a hand when hovering */
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            /* Uses the same font */
+            font-weight: bold;
+            /* Makes the text bold */
+            transition: transform 0.2s, box-shadow 0.2s;
+            /* Smoothly animates button effects */
+        }
+
+        /* 
+            Styles for when the button is hovered over.
+        */
+        button:hover {
+            transform: translateY(-2px);
+            /* Moves button up slightly when hovered */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            /* Adds a shadow for depth */
+        }
+
+        /* 
+            Styles for when the button is clicked.
+        */
+        button:active {
+            transform: translateY(0);
+            /* Returns button to original position when clicked */
+        }
+
+        /* 
+            Styles for the message area that shows feedback.
+        */
+        .message {
+            margin-top: 20px;
+            /* Adds space above the message */
+            padding: 15px;
+            /* Adds space inside the message box */
+            border-radius: 10px;
+            /* Rounds the corners */
+            text-align: center;
+            /* Centers the text */
+            font-size: 1.1em;
+            /* Makes the text slightly larger */
+            display: none;
+            /* 
+                Hides the message by default.
+                JavaScript will show it when needed.
+            */
+        }
+
+        /* 
+            Styles for a success message (when word is entered).
+        */
+        .message.success {
+            background-color: #d4edda;
+            /* Light green background */
+            color: #155724;
+            /* Dark green text */
+            border: 2px solid #c3e6cb;
+            /* Green border */
+        }
+
+        /* 
+            Styles for an error message (if needed in the future).
+        */
+        .message.error {
+            background-color: #f8d7da;
+            /* Light red background */
+            color: #721c24;
+            /* Dark red text */
+            border: 2px solid #f5c6cb;
+            /* Red border */
+        }
+
+        /* 
+            Styles for the word display section.
+            This is where the random word will be shown.
+        */
+        .word-display-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            /* Warm yellow/orange gradient background */
+            border-radius: 15px;
+            /* Rounds the corners */
+            padding: 30px;
+            /* Adds space inside the box */
+            margin-bottom: 30px;
+            /* Adds space below this section */
+            text-align: center;
+            /* Centers all content */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow */
+        }
+
+        /* 
+            Label for the word display section.
+        */
+        .word-display-label {
+            font-size: 1.3em;
+            /* Makes the label text larger */
+            color: #333;
+            /* Dark color for readability */
+            margin-bottom: 15px;
+            /* Adds space below the label */
+            font-weight: bold;
+            /* Makes the text bold */
+        }
+
+        /* 
+            The actual word that will be displayed.
+            This is made very large and prominent for kids.
+        */
+        .word-display {
+            font-size: 3.5em;
+            /* Makes the word very large (3.5 times normal size) */
+            color: #2d3436;
+            /* Dark gray color for good contrast */
+            font-weight: bold;
+            /* Makes the word bold */
+            margin: 20px 0;
+            /* Adds space above and below the word */
+            letter-spacing: 3px;
+            /* Adds space between letters for easier reading */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow to make text stand out */
+        }
+
+        /* 
+            Class to hide the word display.
+            Used when the word should be hidden so kids spell from hearing only.
+        */
+        .word-display.hidden {
+            visibility: hidden;
+            /* Hides the element but keeps its space (so layout doesn't shift) */
+            font-size: 3.5em;
+            /* Maintains the same size so the space is preserved */
+        }
+
+        /* 
+            Alternative: Use this class if you want to completely hide the element
+            and show a placeholder instead. Uncomment this and use it if preferred.
+        */
+        .word-display.placeholder {
+            color: #b2bec3;
+            /* Light gray color for placeholder text */
+        }
+
+        /* 
+            Button to get a new random word.
+        */
+        .new-word-button {
+            padding: 12px 25px;
+            /* Adds space inside the button */
+            font-size: 1.1em;
+            /* Makes the button text larger */
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            /* Orange gradient background */
+            color: white;
+            /* White text */
+            border: none;
+            /* Removes the default border */
+            border-radius: 8px;
+            /* Rounds the corners */
+            cursor: pointer;
+            /* Changes cursor to a hand when hovering */
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            /* Uses the same font */
+            font-weight: bold;
+            /* Makes the text bold */
+            transition: transform 0.2s, box-shadow 0.2s;
+            /* Smoothly animates button effects */
+            margin-top: 10px;
+            /* Adds space above the button */
+        }
+
+        /* 
+            Styles for when the new word button is hovered over.
+        */
+        .new-word-button:hover {
+            transform: translateY(-2px);
+            /* Moves button up slightly when hovered */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            /* Adds a shadow for depth */
+        }
+
+        /* 
+            Styles for when the new word button is clicked.
+        */
+        .new-word-button:active {
+            transform: translateY(0);
+            /* Returns button to original position when clicked */
+        }
+
+        /* 
+            Styles for the gamification section container.
+            This holds points and badges together.
+        */
+        .gamification-section {
+            display: grid;
+            /* Uses CSS Grid layout */
+            grid-template-columns: 1fr 1fr;
+            /* Two equal columns */
+            gap: 20px;
+            /* Space between columns */
+            margin: 30px 0;
+            /* Adds space above and below */
+        }
+
+        /* 
+            Styles for the points display section.
+        */
+        .points-section {
+            background: linear-gradient(135deg, #ffd93d 0%, #ffb347 100%);
+            /* Bright yellow/orange gradient */
+            border-radius: 15px;
+            /* Rounds the corners */
+            padding: 20px;
+            /* Adds space inside */
+            text-align: center;
+            /* Centers content */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow */
+        }
+
+        /* 
+            Label for points section.
+        */
+        .points-label {
+            font-size: 1.1em;
+            /* Makes the label text larger */
+            color: #2d3436;
+            /* Dark color for readability */
+            margin-bottom: 10px;
+            /* Adds space below */
+            font-weight: bold;
+            /* Makes the text bold */
+        }
+
+        /* 
+            The actual points counter.
+        */
+        .points-counter {
+            font-size: 2.5em;
+            /* Makes the number large and prominent */
+            color: #2d3436;
+            /* Dark color */
+            font-weight: bold;
+            /* Makes the number bold */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow */
+        }
+
+        /* 
+            Styles for the badges display section.
+        */
+        .badges-section {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            /* Purple gradient */
+            border-radius: 15px;
+            /* Rounds the corners */
+            padding: 20px;
+            /* Adds space inside */
+            text-align: center;
+            /* Centers content */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow */
+        }
+
+        /* 
+            Label for badges section.
+        */
+        .badges-label {
+            font-size: 1.1em;
+            /* Makes the label text larger */
+            color: white;
+            /* White text for contrast */
+            margin-bottom: 15px;
+            /* Adds space below */
+            font-weight: bold;
+            /* Makes the text bold */
+        }
+
+        /* 
+            Container for badges.
+        */
+        .badges-container {
+            display: flex;
+            /* Uses flexbox for layout */
+            flex-wrap: wrap;
+            /* Allows badges to wrap to new line */
+            justify-content: center;
+            /* Centers badges */
+            gap: 10px;
+            /* Space between badges */
+            min-height: 40px;
+            /* Minimum height so it doesn't collapse */
+        }
+
+        /* 
+            Individual badge styling.
+        */
+        .badge {
+            background: white;
+            /* White background */
+            color: #6c5ce7;
+            /* Purple text */
+            padding: 8px 15px;
+            /* Adds space inside */
+            border-radius: 20px;
+            /* Rounded pill shape */
+            font-size: 0.9em;
+            /* Slightly smaller text */
+            font-weight: bold;
+            /* Makes text bold */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            /* Adds shadow for depth */
+            animation: badgePop 0.5s ease-out;
+            /* Animation when badge appears */
+        }
+
+        /* 
+            Animation for when a badge is earned.
+        */
+        @keyframes badgePop {
+            0% {
+                transform: scale(0);
+                /* Starts small */
+                opacity: 0;
+                /* Starts invisible */
+            }
+            50% {
+                transform: scale(1.2);
+                /* Grows larger than final size */
+            }
+            100% {
+                transform: scale(1);
+                /* Returns to normal size */
+                opacity: 1;
+                /* Fully visible */
+            }
+        }
+
+        /* 
+            Placeholder text when no badges are earned.
+        */
+        .badge-placeholder {
+            color: rgba(255, 255, 255, 0.8);
+            /* Semi-transparent white */
+            font-size: 0.9em;
+            /* Smaller text */
+            font-style: italic;
+            /* Italic style */
+        }
+
+        /* 
+            Styles for the progress tracking section.
+            This shows how many words the kid has spelled correctly.
+        */
+        .progress-section {
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 100%);
+            /* Light green gradient background */
+            border-radius: 15px;
+            /* Rounds the corners */
+            padding: 20px;
+            /* Adds space inside the box */
+            margin: 30px 0;
+            /* Adds space above and below */
+            text-align: center;
+            /* Centers all content */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow */
+        }
+        
+        /* 
+            Styles for the leaderboard section.
+        */
+        .leaderboard-section {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            /* Warm yellow gradient */
+            border-radius: 15px;
+            /* Rounds the corners */
+            padding: 20px;
+            /* Adds space inside */
+            margin: 30px 0;
+            /* Adds space above and below */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow */
+        }
+
+        /* 
+            Title for leaderboard.
+        */
+        .leaderboard-title {
+            font-size: 1.5em;
+            /* Large title */
+            color: #2d3436;
+            /* Dark color */
+            text-align: center;
+            /* Centers the title */
+            font-weight: bold;
+            /* Makes it bold */
+            margin-bottom: 15px;
+            /* Adds space below */
+        }
+
+        /* 
+            Container for leaderboard entries.
+        */
+        .leaderboard-list {
+            display: flex;
+            /* Uses flexbox */
+            flex-direction: column;
+            /* Stacks entries vertically */
+            gap: 10px;
+            /* Space between entries */
+        }
+
+        /* 
+            Individual leaderboard entry.
+        */
+        .leaderboard-entry {
+            background: white;
+            /* White background */
+            padding: 12px 15px;
+            /* Adds space inside */
+            border-radius: 10px;
+            /* Rounds the corners */
+            display: flex;
+            /* Uses flexbox for layout */
+            justify-content: space-between;
+            /* Space between rank/name and score */
+            align-items: center;
+            /* Centers items vertically */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            /* Adds shadow */
+            font-size: 1.1em;
+            /* Larger text */
+        }
+
+        /* 
+            Rank number in leaderboard (1st, 2nd, 3rd, etc.)
+        */
+        .leaderboard-rank {
+            font-weight: bold;
+            /* Makes rank bold */
+            color: #6c5ce7;
+            /* Purple color */
+            min-width: 50px;
+            /* Ensures consistent width */
+        }
+
+        /* 
+            Score in leaderboard.
+        */
+        .leaderboard-score {
+            font-weight: bold;
+            /* Makes score bold */
+            color: #00b894;
+            /* Green color */
+        }
+
+        /* 
+            Highlight for current session's entry.
+        */
+        .leaderboard-entry.current {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* Purple gradient */
+            color: white;
+            /* White text */
+        }
+
+        .leaderboard-entry.current .leaderboard-rank,
+        .leaderboard-entry.current .leaderboard-score {
+            color: white;
+            /* White text for highlighted entry */
+        }
+
+        /* 
+            Empty state message for leaderboard.
+        */
+        .leaderboard-empty {
+            text-align: center;
+            /* Centers the text */
+            color: #555;
+            /* Gray color */
+            font-style: italic;
+            /* Italic style */
+            padding: 20px;
+            /* Adds space */
+        }
+
+        /* 
+            Label for the progress section.
+        */
+        .progress-label {
+            font-size: 1.1em;
+            /* Makes the label text larger */
+            color: #2d3436;
+            /* Dark color for readability */
+            margin-bottom: 10px;
+            /* Adds space below the label */
+            font-weight: bold;
+            /* Makes the text bold */
+        }
+
+        /* 
+            The actual progress counter number.
+            This displays the count of correctly spelled words.
+        */
+        .progress-counter {
+            font-size: 3em;
+            /* Makes the number very large and prominent */
+            color: #00b894;
+            /* Bright green color */
+            font-weight: bold;
+            /* Makes the number bold */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            /* Adds a subtle shadow to make it stand out */
+        }
+
+        /* 
+            ============================================================
+            ADMIN INTERFACE STYLES
+            ============================================================
+            These styles are for the word management admin interface.
+        */
+        
+        /* 
+            Admin toggle button - appears in top right corner.
+        */
+        .admin-toggle {
+            position: fixed;
+            /* Fixed position so it stays in place when scrolling */
+            top: 20px;
+            /* 20px from top */
+            right: 20px;
+            /* 20px from right */
+            background: rgba(102, 126, 234, 0.8);
+            /* Semi-transparent purple */
+            color: white;
+            /* White text */
+            border: none;
+            /* No border */
+            padding: 10px 15px;
+            /* Adds space inside */
+            border-radius: 20px;
+            /* Rounded corners */
+            cursor: pointer;
+            /* Hand cursor on hover */
+            font-size: 0.9em;
+            /* Smaller text */
+            z-index: 1000;
+            /* Appears above other content */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            /* Adds shadow */
+        }
+
+        .admin-toggle:hover {
+            background: rgba(102, 126, 234, 1);
+            /* Solid purple on hover */
+        }
+
+        /* 
+            Admin panel overlay - covers the page when open.
+        */
+        .admin-panel {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Fixed position */
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Covers entire screen */
+            background: rgba(0, 0, 0, 0.7);
+            /* Semi-transparent black overlay */
+            z-index: 2000;
+            /* Above everything */
+            overflow-y: auto;
+            /* Allows scrolling if content is long */
+        }
+
+        .admin-panel.active {
+            display: flex;
+            /* Shows when active */
+            justify-content: center;
+            /* Centers content */
+            align-items: flex-start;
+            /* Aligns to top */
+            padding: 20px;
+            /* Adds space around */
+        }
+
+        /* 
+            Admin panel content box.
+        */
+        .admin-content {
+            background: white;
+            /* White background */
+            border-radius: 20px;
+            /* Rounded corners */
+            padding: 30px;
+            /* Adds space inside */
+            max-width: 600px;
+            /* Limits width */
+            width: 100%;
+            /* Full width up to max */
+            margin-top: 50px;
+            /* Space from top */
+            margin-bottom: 50px;
+            /* Space from bottom */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            /* Strong shadow */
+        }
+
+        /* 
+            Admin panel title.
+        */
+        .admin-title {
+            font-size: 2em;
+            /* Large title */
+            color: #667eea;
+            /* Purple color */
+            margin-bottom: 20px;
+            /* Space below */
+            text-align: center;
+            /* Centered */
+        }
+
+        /* 
+            Word list display in admin panel.
+        */
+        .admin-word-list {
+            background: #f8f9fa;
+            /* Light gray background */
+            border-radius: 10px;
+            /* Rounded corners */
+            padding: 15px;
+            /* Adds space */
+            margin: 20px 0;
+            /* Space above and below */
+            max-height: 300px;
+            /* Maximum height */
+            overflow-y: auto;
+            /* Scrollable if too long */
+        }
+
+        /* 
+            Individual word item in admin list.
+        */
+        .admin-word-item {
+            background: white;
+            /* White background */
+            padding: 10px 15px;
+            /* Adds space */
+            margin: 5px 0;
+            /* Space between items */
+            border-radius: 8px;
+            /* Rounded corners */
+            display: flex;
+            /* Flexbox layout */
+            justify-content: space-between;
+            /* Space between word and button */
+            align-items: center;
+            /* Centers vertically */
+        }
+
+        /* 
+            Remove word button in admin.
+        */
+        .admin-remove-btn {
+            background: #e74c3c;
+            /* Red background */
+            color: white;
+            /* White text */
+            border: none;
+            /* No border */
+            padding: 5px 10px;
+            /* Small padding */
+            border-radius: 5px;
+            /* Rounded corners */
+            cursor: pointer;
+            /* Hand cursor */
+            font-size: 0.8em;
+            /* Smaller text */
+        }
+
+        .admin-remove-btn:hover {
+            background: #c0392b;
+            /* Darker red on hover */
+        }
+
+        /* 
+            Add word form in admin.
+        */
+        .admin-add-form {
+            display: flex;
+            /* Flexbox layout */
+            gap: 10px;
+            /* Space between elements */
+            margin: 20px 0;
+            /* Space above and below */
+        }
+
+        .admin-add-form input {
+            flex: 1;
+            /* Takes remaining space */
+            padding: 12px;
+            /* Adds space inside */
+            border: 2px solid #667eea;
+            /* Purple border */
+            border-radius: 8px;
+            /* Rounded corners */
+            font-size: 1em;
+            /* Normal text size */
+        }
+
+        .admin-add-form button {
+            background: #667eea;
+            /* Purple background */
+            color: white;
+            /* White text */
+            border: none;
+            /* No border */
+            padding: 12px 20px;
+            /* Adds space */
+            border-radius: 8px;
+            /* Rounded corners */
+            cursor: pointer;
+            /* Hand cursor */
+            font-weight: bold;
+            /* Bold text */
+        }
+
+        .admin-add-form button:hover {
+            background: #764ba2;
+            /* Darker purple on hover */
+        }
+
+        /* 
+            Admin action buttons.
+        */
+        .admin-actions {
+            display: flex;
+            /* Flexbox layout */
+            gap: 10px;
+            /* Space between buttons */
+            margin-top: 20px;
+            /* Space above */
+        }
+
+        .admin-actions button {
+            flex: 1;
+            /* Equal width buttons */
+            padding: 12px;
+            /* Adds space */
+            border: none;
+            /* No border */
+            border-radius: 8px;
+            /* Rounded corners */
+            cursor: pointer;
+            /* Hand cursor */
+            font-weight: bold;
+            /* Bold text */
+        }
+
+        .admin-save-btn {
+            background: #00b894;
+            /* Green background */
+            color: white;
+            /* White text */
+        }
+
+        .admin-save-btn:hover {
+            background: #00a085;
+            /* Darker green on hover */
+        }
+
+        .admin-close-btn {
+            background: #636e72;
+            /* Gray background */
+            color: white;
+            /* White text */
+        }
+
+        .admin-close-btn:hover {
+            background: #2d3436;
+            /* Darker gray on hover */
+        }
+
+        .admin-reset-btn {
+            background: #fdcb6e;
+            /* Yellow background */
+            color: #2d3436;
+            /* Dark text */
+        }
+
+        .admin-reset-btn:hover {
+            background: #e17055;
+            /* Orange on hover */
+            color: white;
+            /* White text */
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+        The <body> contains all the visible content on the webpage.
+    -->
+    
+    <!-- 
+        Main container div - wraps all the content in a white box.
+        The "container" class is used to apply CSS styles.
+    -->
+    <div class="container">
+        <!-- 
+            Main heading - the title of the page.
+            h1 is the most important heading level.
+        -->
+        <h1>🌟 Spelling Practice for Kids 🌟</h1>
+        
+        <!-- 
+            Introduction paragraph explaining what the app does.
+            The "intro" class is used to apply specific styling.
+        -->
+        <p class="intro">
+            Welcome to your spelling practice! Listen to the word that's read aloud,
+            then try to spell it in the box below. Click "Get New Word" to hear
+            a different word. This is a fun way to learn and practice spelling!
+        </p>
+        
+        <!-- 
+            Word Display Section - Shows a random word from the word list.
+            This section displays the word prominently so kids can see it clearly.
+        -->
+        <div class="word-display-section">
+            <!-- 
+                Label that tells kids what they're looking at.
+            -->
+            <div class="word-display-label">Listen to the word, then spell it:</div>
+            
+            <!-- 
+                The actual word display - this is where the random word appears.
+                The id="word-display" is used by JavaScript to update the word.
+                The word is hidden by default so kids spell from hearing only.
+            -->
+            <div id="word-display" class="word-display hidden">?</div>
+            
+            <!-- 
+                Button to get a new random word.
+                When clicked, it calls the showRandomWord() function.
+            -->
+            <button class="new-word-button" onclick="showRandomWord()">
+                🔄 Get New Word
+            </button>
+        </div>
+        
+        <!-- 
+            Form element - contains the input field and button.
+            The "spelling-form" class is used for styling.
+            The onsubmit attribute calls a JavaScript function when submitted.
+        -->
+        <form class="spelling-form" onsubmit="handleSubmit(event)">
+            <!-- 
+                Label element - describes what the input field is for.
+                The "for" attribute links it to the input with id="word-input".
+            -->
+            <label for="word-input">Type the word you heard:</label>
+            
+            <!-- 
+                Text input field where users type words.
+                - type="text" creates a single-line text input
+                - id="word-input" gives it a unique identifier
+                - name="word" is used when submitting forms (for future use)
+                - placeholder shows example text when the field is empty
+                - required means the field must be filled before submitting
+                - autofocus automatically puts the cursor in this field when page loads
+            -->
+            <input 
+                type="text" 
+                id="word-input" 
+                name="word" 
+                placeholder="Type your word here..."
+                required
+                autofocus
+            >
+            
+            <!-- 
+                Submit button - when clicked, it submits the form.
+                type="submit" makes it a submit button.
+            -->
+            <button type="submit">Practice Word</button>
+        </form>
+        
+        <!-- 
+            Gamification Section - Points, Badges, and Leaderboard
+            This section makes learning fun with rewards and achievements!
+        -->
+        <div class="gamification-section">
+            <!-- 
+                Points Display - Shows current points earned
+            -->
+            <div class="points-section">
+                <div class="points-label">Points:</div>
+                <div id="points-display" class="points-counter">0</div>
+            </div>
+            
+            <!-- 
+                Badges Display - Shows unlocked badges
+            -->
+            <div class="badges-section">
+                <div class="badges-label">Badges Earned:</div>
+                <div id="badges-display" class="badges-container">
+                    <span class="badge-placeholder">No badges yet - keep practicing!</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 
+            Progress Display Section - Shows how many words were spelled correctly.
+            This helps kids see their progress and stay motivated!
+        -->
+        <div class="progress-section">
+            <!-- 
+                Progress label and counter display.
+            -->
+            <div class="progress-label">Words Spelled Correctly:</div>
+            <div id="progress-display" class="progress-counter">0</div>
+        </div>
+        
+        <!-- 
+            Leaderboard Section - Shows top scores
+        -->
+        <div class="leaderboard-section">
+            <div class="leaderboard-title">🏆 Leaderboard 🏆</div>
+            <div id="leaderboard-display" class="leaderboard-list">
+                <!-- Leaderboard entries will be added here by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- 
+            Message area - displays feedback to the user.
+            Initially hidden, JavaScript will show it when needed.
+        -->
+        <div id="message" class="message"></div>
+    </div>
+
+    <!-- 
+        ============================================================
+        ADMIN INTERFACE - Word Management
+        ============================================================
+        This interface allows you to easily add, remove, and manage
+        spelling words without editing code.
+    -->
+    
+    <!-- 
+        Admin Toggle Button - Click to open admin panel.
+        Press Ctrl+Shift+A (or Cmd+Shift+A on Mac) as an alternative.
+    -->
+    <button class="admin-toggle" onclick="toggleAdminPanel()" title="Press Ctrl+Shift+A to open">
+        ⚙️ Admin
+    </button>
+    
+    <!-- 
+        Admin Panel - Overlay that appears when admin is opened.
+    -->
+    <div id="admin-panel" class="admin-panel">
+        <div class="admin-content">
+            <h2 class="admin-title">📝 Word List Manager</h2>
+            
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Add, remove, or manage spelling words easily!
+            </p>
+            
+            <!-- 
+                Add New Word Form
+            -->
+            <div class="admin-add-form">
+                <input 
+                    type="text" 
+                    id="admin-word-input" 
+                    placeholder="Enter a new word to add..."
+                    onkeypress="if(event.key === 'Enter') addWordToAdmin()"
+                >
+                <button onclick="addWordToAdmin()">➕ Add Word</button>
+            </div>
+            
+            <!-- 
+                Current Word List Display
+            -->
+            <div>
+                <strong id="admin-word-count" style="display: block; margin-bottom: 10px;">
+                    Current Words:
+                </strong>
+                <div id="admin-word-list" class="admin-word-list">
+                    <!-- Word list will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- 
+                Admin Action Buttons
+            -->
+            <div class="admin-actions">
+                <button class="admin-save-btn" onclick="saveWordList()">
+                    💾 Save Changes
+                </button>
+                <button class="admin-reset-btn" onclick="resetWordList()">
+                    🔄 Reset to Default
+                </button>
+                <button class="admin-close-btn" onclick="toggleAdminPanel()">
+                    ✖️ Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+        JAVASCRIPT - This section adds interactivity to the page.
+        JavaScript makes the page respond to user actions.
+    -->
+    <script>
+        /* 
+            ============================================================
+            WORD LIST - How to Manage This List
+            ============================================================
+            
+            This is the list of words that will be randomly shown to kids.
+            
+            WORDS ARE NOW MANAGED VIA THE ADMIN INTERFACE!
+            - Click the "⚙️ Admin" button in the top right corner
+            - Or press Ctrl+Shift+A (Cmd+Shift+A on Mac)
+            - Add, remove, or manage words easily without editing code
+            
+            DEFAULT WORD LIST (used if no custom list is saved):
+            ====================================================
+        */
+        const defaultWordList = [
+            'cat', 'dog', 'sun', 'moon', 'star',
+            'book', 'tree', 'bird', 'fish', 'car',
+            'house', 'apple', 'happy', 'friend', 'school',
+            'water', 'flower', 'cloud', 'rain', 'snow',
+            'elephant', 'butterfly', 'rainbow', 'garden', 'ocean'
+        ];
+        
+        /* 
+            Word list that will be used in the app.
+            This loads from localStorage (saved words) or falls back to default.
+            "let" allows it to be modified by the admin interface.
+        */
+        let wordList = [];
+        
+        /* 
+            ============================================================
+            LOAD WORD LIST FROM STORAGE
+            ============================================================
+            
+            This function loads the word list from localStorage (browser storage)
+            or uses the default list if nothing is saved.
+        */
+        function loadWordList() {
+            /* 
+                Try to load saved words from localStorage.
+                localStorage persists data even after the browser is closed.
+            */
+            const savedWords = localStorage.getItem('spellingWordList');
+            
+            if (savedWords) {
+                /* 
+                    If words are saved, parse them from JSON string to array.
+                */
+                try {
+                    wordList = JSON.parse(savedWords);
+                    /* 
+                        Validate that it's an array with at least one word.
+                    */
+                    if (!Array.isArray(wordList) || wordList.length === 0) {
+                        throw new Error('Invalid word list');
+                    }
+                } catch (error) {
+                    /* 
+                        If there's an error, use default list.
+                    */
+                    console.log('Error loading saved words, using default list');
+                    wordList = [...defaultWordList];
+                }
+            } else {
+                /* 
+                    If no saved words, use the default list.
+                    [...defaultWordList] creates a copy of the array.
+                */
+                wordList = [...defaultWordList];
+            }
+        }
+        
+        /* 
+            Word list will be loaded when the page loads (in DOMContentLoaded).
+        */
+
+        /* 
+            ============================================================
+            PROGRESS TRACKING VARIABLES
+            ============================================================
+            
+            These variables keep track of the kid's progress during
+            the current session (until they refresh the page).
+        */
+        let correctWordsCount = 0;
+        /* 
+            This variable stores how many words have been spelled correctly.
+            We start at 0 and increase it each time they get a word right.
+            "let" means this variable can change (unlike "const" which is constant).
+        */
+
+        /* 
+            ============================================================
+            GAMIFICATION VARIABLES - Points, Badges, and Leaderboard
+            ============================================================
+            
+            These variables track the gamification elements that make
+            learning fun and engaging for kids.
+        */
+        let totalPoints = 0;
+        /* 
+            Total points earned in the current session.
+            Points are awarded for correct answers.
+        */
+        
+        let earnedBadges = [];
+        /* 
+            Array to store badges that have been unlocked.
+            Badges are earned at certain milestones (e.g., 5 words, 10 words, etc.)
+        */
+        
+        let leaderboard = [];
+        /* 
+            Array to store session scores for the leaderboard.
+            Each entry contains: { score: number, timestamp: date }
+            This persists in localStorage so scores survive page refreshes.
+        */
+        
+        /* 
+            Badge definitions - milestones that unlock badges.
+            Each badge has:
+            - id: unique identifier
+            - name: display name
+            - emoji: visual icon
+            - requirement: what needs to be achieved (correct words count)
+        */
+        const badgeDefinitions = [
+            { id: 'first-word', name: 'First Word', emoji: '🌱', requirement: 1 },
+            { id: 'five-words', name: 'Five Words', emoji: '⭐', requirement: 5 },
+            { id: 'ten-words', name: 'Ten Words', emoji: '🌟', requirement: 10 },
+            { id: 'twenty-words', name: 'Twenty Words', emoji: '🏆', requirement: 20 },
+            { id: 'fifty-words', name: 'Fifty Words', emoji: '👑', requirement: 50 },
+            { id: 'hundred-words', name: 'Hundred Words', emoji: '💎', requirement: 100 }
+        ];
+        
+        /* 
+            Points awarded for different achievements.
+            You can adjust these values to change the scoring system.
+        */
+        const POINTS_PER_CORRECT_WORD = 10;
+        /* Base points for each correct spelling */
+        
+        const POINTS_BONUS_STREAK = 5;
+        /* Bonus points for maintaining a streak (every 5 words in a row) */
+
+        /* 
+            ============================================================
+            TEXT-TO-SPEECH FUNCTION - How It Works
+            ============================================================
+            
+            This function uses the Web Speech API to read words out loud.
+            Modern browsers have built-in text-to-speech capabilities that
+            we can use to help kids hear the words they need to spell.
+            
+            The Web Speech API provides a SpeechSynthesis interface that
+            can convert text into spoken words.
+        */
+        function speakWord(word) {
+            /* 
+                STEP 1: Check if Text-to-Speech is Available
+                =============================================
+                First, we check if the browser supports text-to-speech.
+                window.speechSynthesis is the browser's text-to-speech engine.
+                If it doesn't exist, we can't use this feature, so we return early.
+            */
+            if (!('speechSynthesis' in window)) {
+                /* 
+                    If text-to-speech isn't available, we just return
+                    without doing anything. The app will still work, just
+                    without the audio feature.
+                */
+                console.log('Text-to-speech not supported in this browser');
+                return;
+            }
+
+            /* 
+                STEP 2: Cancel Any Previous Speech
+                ===================================
+                If a word is already being spoken and the user clicks
+                "Get New Word" quickly, we want to stop the old speech
+                and start the new one. speechSynthesis.cancel() stops
+                any currently playing speech.
+            */
+            window.speechSynthesis.cancel();
+
+            /* 
+                STEP 3: Create a Speech Utterance
+                ==================================
+                SpeechSynthesisUtterance is an object that represents
+                a speech request. We create one and tell it what text
+                we want it to say.
+            */
+            const utterance = new SpeechSynthesisUtterance(word);
+
+            /* 
+                STEP 4: Configure Speech Settings
+                ==================================
+                We can customize how the word is spoken:
+                - rate: How fast (0.1 to 10, 1 is normal speed)
+                - pitch: Voice pitch (0 to 2, 1 is normal)
+                - volume: How loud (0 to 1, 1 is maximum)
+                - lang: Language (en-US for US English)
+            */
+            utterance.rate = 0.9;
+            /* Slightly slower than normal for clarity */
+            utterance.pitch = 1.1;
+            /* Slightly higher pitch for a friendly, kid-friendly voice */
+            utterance.volume = 1;
+            /* Maximum volume */
+            utterance.lang = 'en-US';
+            /* US English pronunciation */
+
+            /* 
+                STEP 5: Speak the Word
+                ======================
+                speechSynthesis.speak() starts speaking the utterance.
+                The browser will use its default voice to read the word aloud.
+            */
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* 
+            ============================================================
+            SHOW RANDOM WORD FUNCTION - Enhanced with Text-to-Speech
+            ============================================================
+            
+            This function picks a random word from the wordList array,
+            displays it on the page, and reads it out loud using text-to-speech.
+        */
+        function showRandomWord() {
+            /* 
+                STEP 1: Get the Display Element
+                =================================
+                Gets the element where we'll display the word.
+                document.getElementById() finds the element with id="word-display".
+            */
+            const wordDisplay = document.getElementById('word-display');
+            
+            /* 
+                STEP 2: Pick a Random Word
+                =========================
+                Math.random() generates a random number between 0 and 1.
+                Multiplying by wordList.length gives us a number between
+                0 and the length of the array.
+                Math.floor() rounds down to the nearest whole number.
+                This gives us a random index (position) in the array.
+                
+                Example: If wordList has 25 words (indices 0-24),
+                this will give us a number between 0 and 24.
+            */
+            const randomIndex = Math.floor(Math.random() * wordList.length);
+            
+            /* 
+                Gets the word at the random position in the array.
+                Arrays are numbered starting from 0, so:
+                - wordList[0] is the first word
+                - wordList[1] is the second word
+                - wordList[randomIndex] is the word at our random position
+            */
+            const randomWord = wordList[randomIndex];
+            
+            /* 
+                STEP 3: Store the Word (But Keep It Hidden)
+                ============================================
+                Updates the word display element to store the random word,
+                but we keep it hidden so kids can't see it. They need to
+                spell it based on what they hear only.
+                textContent sets the text inside the element.
+            */
+            wordDisplay.textContent = randomWord;
+            
+            /* 
+                STEP 4: Hide the Word Display
+                =============================
+                Add the "hidden" class to hide the word from view.
+                Kids will only hear it, not see it, making it a true
+                spelling test from dictation.
+            */
+            wordDisplay.classList.add('hidden');
+            
+            /* 
+                STEP 5: Read the Word Out Loud
+                ===============================
+                Call our speakWord() function to read the word aloud.
+                Since the word is hidden, kids must listen carefully
+                and spell it based on what they hear. This is great
+                practice for real-world spelling scenarios!
+            */
+            speakWord(randomWord);
+        }
+
+        /* 
+            ============================================================
+            PAGE INITIALIZATION - Runs When Page Loads
+            ============================================================
+            
+            This function is called automatically when the page first loads.
+            It sets up the initial state of the app.
+        */
+        window.addEventListener('DOMContentLoaded', function() {
+            /* 
+                DOMContentLoaded means the HTML has finished loading.
+                Now we can safely access and modify HTML elements.
+            */
+            
+            /* 
+                STEP 0: Load Word List
+                =======================
+                Load words from localStorage or use default list.
+                This must happen before showing the first word.
+            */
+            loadWordList();
+            
+            /* 
+                STEP 1: Initialize Progress Display
+                ====================================
+                Set the progress counter to show 0 when the page first loads.
+                This ensures the display is correct from the start.
+            */
+            const progressDisplay = document.getElementById('progress-display');
+            progressDisplay.textContent = correctWordsCount;
+            /* correctWordsCount starts at 0, so this shows "0" */
+            
+            /* 
+                STEP 1.5: Initialize Gamification Displays
+                ============================================
+                Set up points, badges, and leaderboard displays.
+            */
+            const pointsDisplay = document.getElementById('points-display');
+            if (pointsDisplay) {
+                pointsDisplay.textContent = totalPoints;
+            }
+            
+            /* 
+                Initialize badges display (will show "No badges yet" message).
+            */
+            updateBadgesDisplay();
+            
+            /* 
+                Load and display leaderboard from previous sessions.
+            */
+            updateLeaderboard();
+            
+            /* 
+                STEP 2: Show and Speak the First Word
+                =====================================
+                Call showRandomWord() to display the first word and read it aloud.
+                This gives kids something to work with immediately when they
+                open the page.
+            */
+            showRandomWord();
+        });
+
+        /* 
+            ============================================================
+            FUN FEEDBACK MESSAGES - Arrays of Encouraging Messages
+            ============================================================
+            
+            These arrays store different fun messages that will be shown
+            randomly to keep the feedback interesting and engaging for kids.
+            You can add more messages to these arrays anytime!
+            
+            Each message is a function that takes the word(s) as parameters
+            and returns a complete message string. This allows us to insert
+            the actual words into the messages dynamically.
+        */
+        const successMessages = [
+            (word) => `🎉 Amazing! You spelled "${word}" perfectly! You're a spelling star! ⭐`,
+            (word) => `🌟 Fantastic! "${word}" is spelled correctly! Keep up the great work! 🎊`,
+            (word) => `✨ Wonderful! You got "${word}" right! You're doing awesome! 🎈`,
+            (word) => `🏆 Excellent spelling! "${word}" is perfect! You're a champion! 🎯`,
+            (word) => `🎨 Brilliant! You spelled "${word}" correctly! You're so smart! 🧠`,
+            (word) => `🚀 Super job! "${word}" is spelled perfectly! You're flying high! ✈️`
+        ];
+
+        const tryAgainMessages = [
+            (userWord, correctWord) => `💪 Almost there! You typed "${userWord}", but the correct spelling is "${correctWord}". Try again!`,
+            (userWord, correctWord) => `🤔 Close! The word is "${correctWord}", not "${userWord}". You can do it! Keep trying!`,
+            (userWord, correctWord) => `📚 Good try! You wrote "${userWord}", but we're looking for "${correctWord}". Give it another shot!`,
+            (userWord, correctWord) => `🎯 Nice effort! The correct spelling is "${correctWord}". You typed "${userWord}". Try once more!`,
+            (userWord, correctWord) => `🌟 Keep practicing! The word is "${correctWord}". You wrote "${userWord}". You've got this!`,
+            (userWord, correctWord) => `💡 Don't give up! The correct word is "${correctWord}". You entered "${userWord}". Try again!`
+        ];
+
+        /* 
+            ============================================================
+            SOUND EFFECTS FUNCTION - How It Works
+            ============================================================
+            
+            This function creates and plays sound effects using the
+            Web Audio API. We generate simple tones programmatically
+            instead of loading audio files, which makes it lightweight.
+        */
+        function playSound(type) {
+            /* 
+                type can be 'success' (correct answer) or 'error' (incorrect answer)
+                We create different sounds for each type to provide audio feedback.
+            */
+            
+            /* 
+                STEP 1: Create Audio Context
+                ============================
+                AudioContext is the browser's audio processing engine.
+                It allows us to create and play sounds programmatically.
+            */
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            
+            /* 
+                STEP 2: Create an Oscillator
+                ============================
+                An oscillator generates a tone (like a musical note).
+                We'll use this to create our sound effects.
+            */
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            /* 
+                STEP 3: Connect the Audio Nodes
+                ================================
+                We connect the oscillator to the gain node (volume control),
+                then to the audio context's destination (speakers).
+            */
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            /* 
+                STEP 4: Configure Sound Based on Type
+                ======================================
+                Different sounds for success (correct) vs error (incorrect).
+            */
+            if (type === 'success') {
+                /* 
+                    Success sound: Upward rising tone (happy, positive)
+                    - Frequency starts low and goes high (like a "ding!")
+                    - Short duration (0.3 seconds)
+                */
+                oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(800, audioContext.currentTime + 0.3);
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                oscillator.type = 'sine';
+                /* Sine wave produces a smooth, pleasant tone */
+            } else if (type === 'error') {
+                /* 
+                    Error sound: Lower, brief tone (gentle, not harsh)
+                    - Lower frequency (200 Hz)
+                    - Very short duration (0.15 seconds)
+                */
+                oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+                oscillator.type = 'sine';
+            }
+            
+            /* 
+                STEP 5: Play the Sound
+                ======================
+                Start the oscillator and stop it after the duration.
+            */
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + (type === 'success' ? 0.3 : 0.15));
+        }
+
+        /* 
+            ============================================================
+            UPDATE POINTS FUNCTION
+            ============================================================
+            
+            This function awards points and updates the display.
+        */
+        function updatePoints(pointsToAdd) {
+            /* 
+                Add points to the total.
+            */
+            totalPoints += pointsToAdd;
+            
+            /* 
+                Update the points display on the page.
+            */
+            const pointsDisplay = document.getElementById('points-display');
+            if (pointsDisplay) {
+                pointsDisplay.textContent = totalPoints;
+                
+                /* 
+                    Add a brief animation to show points were added.
+                    This provides visual feedback that points increased.
+                */
+                pointsDisplay.style.transform = 'scale(1.2)';
+                pointsDisplay.style.transition = 'transform 0.2s';
+                setTimeout(() => {
+                    pointsDisplay.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        /* 
+            ============================================================
+            CHECK AND UNLOCK BADGES FUNCTION
+            ============================================================
+            
+            This function checks if the kid has reached any badge milestones
+            and unlocks new badges if they have.
+        */
+        function checkAndUnlockBadges() {
+            /* 
+                Loop through all badge definitions to see if any new badges
+                should be unlocked based on the current correct words count.
+            */
+            badgeDefinitions.forEach(badge => {
+                /* 
+                    Check if:
+                    1. The requirement is met (correctWordsCount >= requirement)
+                    2. The badge hasn't been earned yet (not in earnedBadges array)
+                */
+                if (correctWordsCount >= badge.requirement && 
+                    !earnedBadges.find(b => b.id === badge.id)) {
+                    
+                    /* 
+                        Unlock the badge by adding it to the earnedBadges array.
+                    */
+                    earnedBadges.push(badge);
+                    
+                    /* 
+                        Update the badges display on the page.
+                    */
+                    updateBadgesDisplay();
+                    
+                    /* 
+                        Show a notification that a badge was earned.
+                        This is exciting for kids!
+                    */
+                    const messageDiv = document.getElementById('message');
+                    const oldMessage = messageDiv.textContent;
+                    messageDiv.textContent = `🎉 NEW BADGE UNLOCKED: ${badge.emoji} ${badge.name}! 🎉`;
+                    messageDiv.className = 'message success';
+                    messageDiv.style.display = 'block';
+                    
+                    /* 
+                        Play a special sound for badge unlock (success sound).
+                    */
+                    playSound('success');
+                    
+                    /* 
+                        After 3 seconds, restore the original message.
+                    */
+                    setTimeout(() => {
+                        messageDiv.textContent = oldMessage;
+                    }, 3000);
+                }
+            });
+        }
+
+        /* 
+            ============================================================
+            UPDATE BADGES DISPLAY FUNCTION
+            ============================================================
+            
+            This function updates the badges section to show all earned badges.
+        */
+        function updateBadgesDisplay() {
+            const badgesDisplay = document.getElementById('badges-display');
+            if (!badgesDisplay) return;
+            
+            /* 
+                Clear the current display.
+            */
+            badgesDisplay.innerHTML = '';
+            
+            /* 
+                If no badges earned yet, show placeholder text.
+            */
+            if (earnedBadges.length === 0) {
+                badgesDisplay.innerHTML = '<span class="badge-placeholder">No badges yet - keep practicing!</span>';
+                return;
+            }
+            
+            /* 
+                Create and display each earned badge.
+            */
+            earnedBadges.forEach(badge => {
+                const badgeElement = document.createElement('span');
+                badgeElement.className = 'badge';
+                badgeElement.textContent = badge.emoji;
+                badgeElement.title = badge.name;
+                /* 
+                    title attribute shows the badge name when you hover over it.
+                */
+                badgesDisplay.appendChild(badgeElement);
+            });
+        }
+
+        /* 
+            ============================================================
+            UPDATE LEADERBOARD FUNCTION
+            ============================================================
+            
+            This function updates the leaderboard with the current score
+            and displays the top scores.
+        */
+        function updateLeaderboard() {
+            /* 
+                Load leaderboard from localStorage (browser's local storage).
+                localStorage persists data even after the page is closed.
+            */
+            const stored = localStorage.getItem('spellingLeaderboard');
+            if (stored) {
+                leaderboard = JSON.parse(stored);
+                /* 
+                    JSON.parse converts the stored string back into an array.
+                */
+            }
+            
+            /* 
+                Add current session score to leaderboard.
+            */
+            leaderboard.push({
+                score: totalPoints,
+                words: correctWordsCount,
+                timestamp: new Date().toLocaleString()
+                /* 
+                    toLocaleString() formats the date in a readable format
+                    like "12/25/2023, 3:45:00 PM"
+                */
+            });
+            
+            /* 
+                Sort leaderboard by score (highest first).
+            */
+            leaderboard.sort((a, b) => b.score - a.score);
+            
+            /* 
+                Keep only top 10 scores to keep the leaderboard manageable.
+            */
+            leaderboard = leaderboard.slice(0, 10);
+            
+            /* 
+                Save updated leaderboard to localStorage.
+            */
+            localStorage.setItem('spellingLeaderboard', JSON.stringify(leaderboard));
+            /* 
+                JSON.stringify converts the array into a string for storage.
+            */
+            
+            /* 
+                Update leaderboard display on the page.
+            */
+            const leaderboardDisplay = document.getElementById('leaderboard-display');
+            if (!leaderboardDisplay) return;
+            
+            leaderboardDisplay.innerHTML = '';
+            
+            /* 
+                If no scores yet, show a message.
+            */
+            if (leaderboard.length === 0) {
+                leaderboardDisplay.innerHTML = '<div class="leaderboard-empty">No scores yet - be the first!</div>';
+                return;
+            }
+            
+            /* 
+                Create and display each leaderboard entry.
+            */
+            leaderboard.forEach((entry, index) => {
+                const entryElement = document.createElement('div');
+                entryElement.className = 'leaderboard-entry';
+                
+                /* 
+                    Highlight the current session's score if it's in the top 10.
+                */
+                if (index === 0 && entry.score === totalPoints && entry.words === correctWordsCount) {
+                    entryElement.classList.add('current');
+                }
+                
+                entryElement.innerHTML = `
+                    <span class="leaderboard-rank">${index + 1}</span>
+                    <span class="leaderboard-score">${entry.score} pts (${entry.words} words)</span>
+                `;
+                
+                leaderboardDisplay.appendChild(entryElement);
+            });
+        }
+
+        /* 
+            ============================================================
+            SPELLING CHECK FUNCTION - How It Works
+            ============================================================
+            
+            This function is called automatically when the user submits
+            the form (either by clicking the button or pressing Enter).
+            
+            Here's the step-by-step process:
+            1. Prevent the form from reloading the page
+            2. Get the word the user typed
+            3. Get the word that's displayed (the correct answer)
+            4. Compare them (case-insensitive)
+            5. Show fun feedback based on whether they're correct
+            6. Clear the input and prepare for the next attempt
+        */
+        function handleSubmit(event) {
+            /* 
+                STEP 1: Prevent Default Form Behavior
+                ======================================
+                When a form is submitted, browsers normally reload the page.
+                event.preventDefault() stops this from happening so we can
+                handle everything with JavaScript instead.
+            */
+            event.preventDefault();
+            
+            /* 
+                STEP 2: Get the User's Input
+                =============================
+                document.getElementById() finds an HTML element by its ID.
+                We use it to find the input field where the user types.
+                .value gets the text they typed.
+                .trim() removes any extra spaces at the start or end.
+            */
+            const wordInput = document.getElementById('word-input');
+            const word = wordInput.value.trim();
+            
+            /* 
+                STEP 3: Validate That Something Was Entered
+                ============================================
+                This checks if the user actually typed something.
+                The "required" attribute on the input should prevent empty
+                submissions, but this is an extra safety check.
+            */
+            if (word) {
+                /* 
+                    STEP 4: Get the Correct Word to Compare Against
+                    ================================================
+                    We need to get the word that's currently displayed
+                    (the one they're supposed to spell) so we can compare
+                    it with what they typed.
+                */
+                const displayedWordElement = document.getElementById('word-display');
+                const displayedWord = displayedWordElement.textContent.toLowerCase();
+                const userWord = word.toLowerCase();
+                
+                /* 
+                    STEP 4.5: Show the Word After Submission
+                    =========================================
+                    Now that they've submitted their answer, we reveal
+                    the word so they can see if they got it right.
+                    Remove the "hidden" class to make it visible.
+                */
+                displayedWordElement.classList.remove('hidden');
+                
+                /* 
+                    STEP 5: Get the Message Display Element
+                    =======================================
+                    This is the div where we'll show the feedback message.
+                    We'll update its content and styling based on the result.
+                */
+                const messageDiv = document.getElementById('message');
+                
+                /* 
+                    STEP 6: Compare the Words and Show Feedback
+                    ============================================
+                    We use === (triple equals) to check if the words match exactly.
+                    .toLowerCase() makes the comparison case-insensitive, so
+                    "CAT", "cat", and "Cat" all match.
+                */
+                if (userWord === displayedWord) {
+                    /* 
+                        CORRECT SPELLING - Show Success Message & Update Progress
+                        ==========================================================
+                        If the words match, the spelling is correct!
+                        We need to:
+                        1. Increase the correct words counter
+                        2. Update the progress display
+                        3. Show a fun success message
+                        4. Get a new word for them to practice
+                    */
+                    
+                    /* 
+                        STEP 1: Update Progress Counter
+                        ===============================
+                        Increase the correctWordsCount by 1.
+                        The ++ operator adds 1 to the variable.
+                        This is the same as: correctWordsCount = correctWordsCount + 1;
+                    */
+                    correctWordsCount++;
+                    
+                    /* 
+                        STEP 2: Update Progress Display on the Page
+                        ============================================
+                        Get the progress display element and update it
+                        with the new count. This shows kids their progress
+                        in real-time, which is motivating!
+                    */
+                    const progressDisplay = document.getElementById('progress-display');
+                    progressDisplay.textContent = correctWordsCount;
+                    
+                    /* 
+                        STEP 2.5: GAMIFICATION - Award Points
+                        ====================================
+                        Award points for the correct answer.
+                        Points make learning feel like a game!
+                    */
+                    updatePoints(POINTS_PER_CORRECT_WORD);
+                    
+                    /* 
+                        Check for streak bonus (every 5 words in a row).
+                        Streaks encourage consistent practice!
+                    */
+                    if (correctWordsCount % 5 === 0) {
+                        updatePoints(POINTS_BONUS_STREAK);
+                        messageDiv.textContent = `🔥 ${POINTS_BONUS_STREAK} BONUS POINTS for ${correctWordsCount} words in a row! 🔥`;
+                        messageDiv.className = 'message success';
+                        messageDiv.style.display = 'block';
+                    }
+                    
+                    /* 
+                        STEP 2.6: GAMIFICATION - Play Success Sound
+                        ===========================================
+                        Play a pleasant sound effect to celebrate the correct answer.
+                        Audio feedback makes the experience more engaging!
+                    */
+                    playSound('success');
+                    
+                    /* 
+                        STEP 2.7: GAMIFICATION - Check for Badge Unlocks
+                        ================================================
+                        Check if the kid has reached any badge milestones.
+                        Badges provide long-term goals and motivation!
+                    */
+                    checkAndUnlockBadges();
+                    
+                    /* 
+                        STEP 2.8: GAMIFICATION - Update Leaderboard
+                        ============================================
+                        Update the leaderboard with the current score.
+                        Leaderboards create friendly competition and motivation!
+                    */
+                    updateLeaderboard();
+                    
+                    /* 
+                        STEP 3: Show Success Message
+                        ===========================
+                        Pick a random success message from our array
+                        to keep it fun and varied.
+                    */
+                    const randomIndex = Math.floor(Math.random() * successMessages.length);
+                    
+                    /* 
+                        Get the message function from the array and call it with the word.
+                        Since each message is a function, we call it like: functionName(word)
+                        This returns the complete message string with the word inserted.
+                    */
+                    const messageFunction = successMessages[randomIndex];
+                    const message = messageFunction(word);
+                    
+                    /* 
+                        Update the message div with our fun success message.
+                        Set the CSS class to "success" for green styling.
+                    */
+                    messageDiv.textContent = message;
+                    messageDiv.className = 'message success';
+                    
+                    /* 
+                        STEP 4: Get a New Word After a Short Delay
+                        ============================================
+                        After they spell a word correctly, automatically show
+                        them a new word to practice. We use setTimeout to wait
+                        2 seconds (2000 milliseconds) so they can see the success
+                        message and the revealed word first, then get a new challenge.
+                    */
+                    setTimeout(function() {
+                        showRandomWord();
+                        /* 
+                            showRandomWord() will store a new word (hidden) AND read it aloud.
+                            The word stays hidden so kids spell from hearing only.
+                        */
+                    }, 2000);
+                    /* 2000 milliseconds = 2 seconds */
+                    
+                } else {
+                    /* 
+                        INCORRECT SPELLING - Show Encouraging Try-Again Message
+                        ======================================================
+                        If the words don't match, the spelling needs work.
+                        We show an encouraging message (not harsh!) and tell
+                        them what the correct spelling is.
+                    */
+                    
+                    /* 
+                        Pick a random try-again message from our array.
+                    */
+                    const randomIndex = Math.floor(Math.random() * tryAgainMessages.length);
+                    
+                    /* 
+                        Get the message function from the array and call it with both words.
+                        The function takes two parameters: the user's word and the correct word.
+                        This returns the complete message string with both words inserted.
+                    */
+                    const messageFunction = tryAgainMessages[randomIndex];
+                    const message = messageFunction(word, displayedWord);
+                    
+                    /* 
+                        Update the message div with our encouraging message.
+                        Set the CSS class to "error" for red/orange styling.
+                    */
+                    messageDiv.textContent = message;
+                    messageDiv.className = 'message error';
+                    
+                    /* 
+                        GAMIFICATION - Play Error Sound
+                        ===============================
+                        Play a gentle error sound (not harsh, just informative).
+                        This provides audio feedback without being discouraging.
+                    */
+                    playSound('error');
+                    
+                    /* 
+                        After showing the incorrect answer, give them a chance to try again.
+                        The word is now visible so they can see the correct spelling,
+                        but they can also click "Get New Word" to move on.
+                    */
+                }
+                
+                /* 
+                    STEP 7: Make the Message Visible
+                    ==================================
+                    The message div starts hidden (display: none).
+                    We change it to "block" to make it visible on the page.
+                */
+                messageDiv.style.display = 'block';
+                
+                /* 
+                    STEP 8: Clear the Input Field
+                    ============================
+                    Clear the text the user typed so they can try again
+                    or move on to the next word without manually deleting.
+                */
+                wordInput.value = '';
+                
+                /* 
+                    STEP 9: Return Focus to Input Field
+                    ===================================
+                    .focus() puts the cursor back in the input field automatically.
+                    This makes it easy to type the next attempt without clicking.
+                */
+                wordInput.focus();
+            }
+        }
+
+        /* 
+            ============================================================
+            ADMIN INTERFACE FUNCTIONS - Word Management
+            ============================================================
+            
+            These functions handle the admin interface for managing
+            the spelling word list without editing code.
+        */
+        
+        /* 
+            Toggle Admin Panel - Shows or hides the admin interface.
+        */
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            if (panel) {
+                panel.classList.toggle('active');
+                /* 
+                    Toggle adds the class if it's not there, removes it if it is.
+                    The CSS uses .active to show/hide the panel.
+                */
+                if (panel.classList.contains('active')) {
+                    /* 
+                        If panel is now open, refresh the word list display.
+                    */
+                    refreshAdminWordList();
+                    /* 
+                        Focus the input field for easy typing.
+                    */
+                    const input = document.getElementById('admin-word-input');
+                    if (input) {
+                        setTimeout(() => input.focus(), 100);
+                    }
+                }
+            }
+        }
+        
+        /* 
+            Refresh Admin Word List Display - Updates the list shown in admin panel.
+        */
+        function refreshAdminWordList() {
+            const wordListDiv = document.getElementById('admin-word-list');
+            if (!wordListDiv) return;
+            
+            /* 
+                Clear current display.
+            */
+            wordListDiv.innerHTML = '';
+            
+            /* 
+                Update the word count in the title.
+            */
+            const wordCountElement = document.getElementById('admin-word-count');
+            if (wordCountElement) {
+                wordCountElement.textContent = `Current Words (${wordList.length}):`;
+            }
+            
+            /* 
+                If no words, show a message.
+            */
+            if (wordList.length === 0) {
+                wordListDiv.innerHTML = '<div style="text-align: center; color: #999; padding: 20px;">No words in list. Add some words to get started!</div>';
+                return;
+            }
+            
+            /* 
+                Create a display item for each word.
+            */
+            wordList.forEach((word, index) => {
+                const wordItem = document.createElement('div');
+                wordItem.className = 'admin-word-item';
+                wordItem.innerHTML = `
+                    <span>${word}</span>
+                    <button class="admin-remove-btn" onclick="removeWordFromAdmin(${index})">
+                        ✖ Remove
+                    </button>
+                `;
+                wordListDiv.appendChild(wordItem);
+            });
+        }
+        
+        /* 
+            Add Word to Admin List - Adds a new word from the input field.
+        */
+        function addWordToAdmin() {
+            const input = document.getElementById('admin-word-input');
+            if (!input) return;
+            
+            /* 
+                Get the word and clean it up.
+            */
+            const newWord = input.value.trim().toLowerCase();
+            
+            /* 
+                Validate the word.
+            */
+            if (!newWord) {
+                alert('Please enter a word!');
+                return;
+            }
+            
+            if (newWord.length > 50) {
+                alert('Word is too long! Please keep it under 50 characters.');
+                return;
+            }
+            
+            /* 
+                Check if word already exists (case-insensitive).
+            */
+            if (wordList.some(w => w.toLowerCase() === newWord)) {
+                alert('This word is already in the list!');
+                input.value = '';
+                input.focus();
+                return;
+            }
+            
+            /* 
+                Add the word to the list.
+            */
+            wordList.push(newWord);
+            
+            /* 
+                Clear the input and refresh the display.
+            */
+            input.value = '';
+            input.focus();
+            refreshAdminWordList();
+            
+            /* 
+                Play a success sound to confirm addition.
+            */
+            playSound('success');
+        }
+        
+        /* 
+            Remove Word from Admin List - Removes a word by index.
+        */
+        function removeWordFromAdmin(index) {
+            /* 
+                Confirm before removing.
+            */
+            if (confirm(`Remove "${wordList[index]}" from the word list?`)) {
+                /* 
+                    Remove the word from the array.
+                */
+                wordList.splice(index, 1);
+                /* 
+                    Refresh the display.
+                */
+                refreshAdminWordList();
+                /* 
+                    Play a sound to confirm removal.
+                */
+                playSound('error');
+            }
+        }
+        
+        /* 
+            Save Word List - Saves the current word list to localStorage.
+        */
+        function saveWordList() {
+            /* 
+                Validate that there's at least one word.
+            */
+            if (wordList.length === 0) {
+                alert('Cannot save an empty word list! Please add at least one word.');
+                return;
+            }
+            
+            /* 
+                Save to localStorage as JSON string.
+            */
+            localStorage.setItem('spellingWordList', JSON.stringify(wordList));
+            
+            /* 
+                Show success message.
+            */
+            alert(`✅ Saved ${wordList.length} word(s) successfully!\n\nThe word list will be used in future sessions.`);
+            
+            /* 
+                Play success sound.
+            */
+            playSound('success');
+            
+            /* 
+                Close the admin panel.
+            */
+            toggleAdminPanel();
+        }
+        
+        /* 
+            Reset Word List - Resets to the default word list.
+        */
+        function resetWordList() {
+            /* 
+                Confirm before resetting.
+            */
+            if (confirm('Reset to default word list? This will replace your current word list.')) {
+                /* 
+                    Reset to default list (create a copy).
+                */
+                wordList = [...defaultWordList];
+                
+                /* 
+                    Save the reset list.
+                */
+                localStorage.setItem('spellingWordList', JSON.stringify(wordList));
+                
+                /* 
+                    Refresh the display.
+                */
+                refreshAdminWordList();
+                
+                /* 
+                    Show confirmation.
+                */
+                alert('✅ Word list reset to default!');
+                playSound('success');
+            }
+        }
+        
+        /* 
+            Keyboard Shortcut for Admin Panel.
+            Press Ctrl+Shift+A (or Cmd+Shift+A on Mac) to toggle admin.
+        */
+        document.addEventListener('keydown', function(event) {
+            /* 
+                Check for Ctrl+Shift+A (Windows/Linux) or Cmd+Shift+A (Mac).
+            */
+            if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === 'A') {
+                event.preventDefault();
+                /* 
+                    Prevent default browser behavior.
+                */
+                toggleAdminPanel();
+            }
+        });
+        
+        /* 
+            ============================================================
+            HOW THE COMPLETE INTERACTION WORKS - Summary
+            ============================================================
+            
+            WHEN THE PAGE LOADS:
+            --------------------
+            1. A random word is stored (but hidden from view)
+            2. The word is read aloud using text-to-speech
+            3. Progress counter is initialized to 0
+            4. Input field is ready for the kid to type
+            
+            WHEN A NEW WORD IS REQUESTED (Click "Get New Word"):
+            ----------------------------------------------------
+            1. A new random word is picked from the word list
+            2. The word is stored but HIDDEN (kids can't see it)
+            3. The word is automatically read aloud using text-to-speech
+            4. Kids must listen and spell based on what they hear
+            5. The input field is cleared and ready for typing
+            
+            WHEN A KID SUBMITS THEIR SPELLING ATTEMPT:
+            -------------------------------------------
+            1. The form's onsubmit event triggers handleSubmit()
+            2. JavaScript gets the word the kid typed
+            3. JavaScript gets the correct word (which was hidden)
+            4. The word is NOW REVEALED so kids can see the answer
+            5. JavaScript compares them (case-insensitive) using ===
+            6. If CORRECT:
+               - Progress counter increases by 1
+               - Progress display updates on screen
+               - Success message appears (green)
+               - Word remains visible so they can see it
+               - After 2 seconds, a new word appears (hidden) and is read aloud
+            7. If INCORRECT:
+               - Encouraging message appears (red/orange)
+               - Shows what they typed vs. the correct spelling
+               - Word is now visible so they can see the correct answer
+               - Input field clears so they can try again or get a new word
+            8. All updates happen instantly without page reload
+            
+            TEXT-TO-SPEECH FEATURES:
+            ------------------------
+            - Uses the Web Speech API (built into modern browsers)
+            - Reads words at a kid-friendly speed (0.9x normal)
+            - Uses a friendly pitch (1.1x normal)
+            - Automatically reads each new word when displayed
+            - Words are HIDDEN so kids must spell from hearing only
+            - This creates a true dictation/spelling test experience
+            - Helps with pronunciation and auditory learning
+            
+            PROGRESS TRACKING:
+            ------------------
+            - Tracks correct words in the current session
+            - Updates in real-time as kids spell correctly
+            - Resets when the page is refreshed
+            - Provides visual motivation and encouragement
+            
+            HIDDEN WORD FEATURE:
+            --------------------
+            - Words are hidden by default using CSS visibility
+            - Kids must listen to the audio and spell from memory
+            - Word is revealed after submission so they can see the answer
+            - Creates authentic spelling test experience
+            - Helps develop listening and spelling skills together
+            
+            GAMIFICATION FEATURES:
+            ----------------------
+            POINTS SYSTEM:
+            - 10 points awarded for each correct spelling
+            - 5 bonus points for every 5 words in a row (streak bonus)
+            - Points display updates in real-time with animation
+            - Makes learning feel like a game!
+            
+            BADGES:
+            - Unlock badges at milestones: 1, 5, 10, 20, 50, 100 words
+            - Each badge has a unique emoji and name
+            - Badges appear with a fun pop animation
+            - Provides long-term goals and motivation
+            - Badges persist during the session
+            
+            SOUND EFFECTS:
+            - Success sound: Pleasant upward tone for correct answers
+            - Error sound: Gentle lower tone for incorrect answers
+            - Uses Web Audio API to generate sounds programmatically
+            - No external audio files needed
+            - Provides immediate audio feedback
+            
+            LEADERBOARD:
+            - Tracks top 10 scores across all sessions
+            - Stores scores in browser's localStorage (persists after closing)
+            - Shows points and word count for each entry
+            - Highlights current session's score if it makes top 10
+            - Creates friendly competition and motivation
+            - Resets can be done by clearing browser's localStorage
+            
+            HOW TO CUSTOMIZE GAMIFICATION:
+            ---------------------------------
+            POINTS: Change POINTS_PER_CORRECT_WORD and POINTS_BONUS_STREAK constants
+            BADGES: Modify badgeDefinitions array to add/change badge requirements
+            SOUNDS: Adjust frequencies and durations in playSound() function
+            LEADERBOARD: Change the slice(0, 10) to show more/fewer top scores
+            
+            This all happens in milliseconds - instant, engaging feedback for the kids!
+        */
+    </script>
+</body>
+</html>
